@@ -86,10 +86,21 @@ export async function ensureFFmpegLoaded(
         ? 'https://unpkg.com/@ffmpeg/core-mt@0.12.10/dist/esm'
         : 'https://unpkg.com/@ffmpeg/core@0.12.10/dist/esm';
 
+    const assertReachableAsset = async (url: string) => {
+      const res = await fetch(url, { method: 'HEAD' }).catch(() => fetch(url));
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (!res.ok || ct.includes('text/html')) {
+        throw new Error(`Asset unavailable at ${url}`);
+      }
+    };
+
     const tryLoadFromBase = async (base: string) => {
+      await assertReachableAsset(`${base}/ffmpeg-core.js`);
+      await assertReachableAsset(`${base}/ffmpeg-core.wasm`);
       const coreURL = await toBlobURL(`${base}/ffmpeg-core.js`, 'text/javascript');
       const wasmURL = await toBlobURL(`${base}/ffmpeg-core.wasm`, 'application/wasm');
       if (desiredMode === 'multi-thread') {
+        await assertReachableAsset(`${base}/ffmpeg-core.worker.js`);
         const workerURL = await toBlobURL(`${base}/ffmpeg-core.worker.js`, 'text/javascript');
         await ffmpeg.load({ coreURL, wasmURL, workerURL });
       } else {
