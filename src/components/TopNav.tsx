@@ -17,13 +17,19 @@ const TopNav: React.FC<TopNavProps> = ({ isDark, onToggleTheme, onResetHome }) =
           onClick={onResetHome}
           className="flex items-center gap-2.5 text-left"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white/95 p-0.5 shadow-xs">
+          <span
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md p-1 shadow-xs transition-colors ${
+              isDark
+                ? 'border border-[var(--border-rule)] bg-[var(--bg-canvas)]'
+                : 'bg-white/95'
+            }`}
+          >
             <img
               src="/logo.png"
               alt="ConCom logo"
-              width={28}
-              height={28}
-              className="h-7 w-7 object-contain"
+              width={24}
+              height={24}
+              className="h-6 w-6 object-contain"
             />
           </span>
           <div className="flex items-center gap-2">
