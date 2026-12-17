@@ -12,6 +12,34 @@ dist
 dist-ssr
 *.local
 
+# Environment variables & local deploy credentials (never commit secrets)
+.env
+.env.*
+!.env.example
+.antideploy/
+*.pem
+*.key
+
+# Build, test, and coverage artifacts
+coverage/
+.vitest/
+.cache/
+
+# Raw uncropped source assets (optimized assets live in public/)
+Picsart_*.png
+
+# Synced local WASM/worker binaries (regenerated from node_modules via scripts/sync-wasm.mjs)
+public/ffmpeg/
+public/pdf/
+public/7z/
+
+# Impeccable runtime & cache files
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
