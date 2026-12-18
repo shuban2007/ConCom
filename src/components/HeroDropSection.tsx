@@ -77,7 +77,8 @@ const HeroDropSection: React.FC<HeroDropSectionProps> = ({
   // Compact intake strip once files are uploaded so user focuses on their queue & 3 options
   if (hasFiles) {
     return (
-      <section aria-label="Add more files">
+      <section id="workbench" aria-label="Add more files">
+        <h1 className="sr-only">ConCom — Active File Conversion, Compression &amp; Archive Queue</h1>
         {fileInputs}
         <div
           onDragOver={(e) => {
@@ -93,10 +94,10 @@ const HeroDropSection: React.FC<HeroDropSectionProps> = ({
             setIsDragging(false);
             if (!disabled) handleFiles(e.dataTransfer.files);
           }}
-          className={`relative flex flex-col gap-3 rounded-lg border px-4 py-3 transition-colors sm:flex-row sm:items-center sm:justify-between ${
+          className={`relative flex flex-col gap-3 rounded-2xl border px-4 py-3 transition-all sm:flex-row sm:items-center sm:justify-between ${
             isDragging
-              ? 'border-[var(--accent-signal)] bg-[var(--accent-teal-tint)]'
-              : 'border-[var(--border-strong)] bg-[var(--bg-surface)]'
+              ? 'glass-dropzone-active border-[var(--accent-teal)]'
+              : 'glass-panel border-[var(--glass-border)]'
           }`}
         >
           <span
@@ -158,21 +159,24 @@ const HeroDropSection: React.FC<HeroDropSectionProps> = ({
   // Empty state: Clean 50% Hero / 50% Dropzone split
   return (
     <section
+      id="workbench"
       aria-label="ConCom overview and file intake"
       className="grid gap-5 lg:grid-cols-2 lg:items-stretch"
     >
       {fileInputs}
 
-      {/* Left 50%: Compact, expressive Hero */}
-      <div className="flex flex-col justify-between rounded-lg border border-[var(--border-rule)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sheet)] sm:p-6">
+      {/* Left 50%: Compact, luminous Glass Hero */}
+      <div className="glass-panel flex flex-col justify-between rounded-2xl p-4 sm:p-6">
         <div className="space-y-3 sm:space-y-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border-rule)] bg-[var(--bg-canvas)] p-1.5 sm:h-14 sm:w-14">
+            <div className="glass-subcard flex h-11 w-11 shrink-0 items-center justify-center rounded-xl p-1.5 sm:h-14 sm:w-14">
               <img
                 src="/logo.png"
                 alt="ConCom icon"
                 width={48}
                 height={48}
+                fetchPriority="high"
+                decoding="async"
                 className="h-full w-full object-contain"
               />
             </div>
@@ -189,7 +193,7 @@ const HeroDropSection: React.FC<HeroDropSectionProps> = ({
 
           {/* 3-option glanceable summary */}
           <div className="grid grid-cols-3 gap-1.5 pt-0.5 sm:gap-2.5 sm:pt-1">
-            <div className="rounded-md border border-[var(--border-rule)] bg-[var(--bg-canvas)] p-2 sm:p-2.5">
+            <div className="glass-subcard rounded-xl p-2 sm:p-2.5">
               <div className="flex items-center gap-1.5 text-[11px] font-bold text-[var(--ink-primary)] sm:text-xs">
                 <ArrowRightLeft className="h-3.5 w-3.5 shrink-0 text-[var(--accent-teal)]" />
                 <span>1. Convert</span>
@@ -199,7 +203,7 @@ const HeroDropSection: React.FC<HeroDropSectionProps> = ({
               </p>
             </div>
 
-            <div className="rounded-md border border-[var(--border-rule)] bg-[var(--bg-canvas)] p-2 sm:p-2.5">
+            <div className="glass-subcard rounded-xl p-2 sm:p-2.5">
               <div className="flex items-center gap-1.5 text-[11px] font-bold text-[var(--ink-primary)] sm:text-xs">
                 <Minimize2 className="h-3.5 w-3.5 shrink-0 text-[var(--accent-signal-stroke)]" />
                 <span>2. Compress</span>
@@ -209,7 +213,7 @@ const HeroDropSection: React.FC<HeroDropSectionProps> = ({
               </p>
             </div>
 
-            <div className="rounded-md border border-[var(--border-rule)] bg-[var(--bg-canvas)] p-2 sm:p-2.5">
+            <div className="glass-subcard rounded-xl p-2 sm:p-2.5">
               <div className="flex items-center gap-1.5 text-[11px] font-bold text-[var(--ink-primary)] sm:text-xs">
                 <Archive className="h-3.5 w-3.5 shrink-0 text-[var(--state-emerald)]" />
                 <span>3. Archive</span>
@@ -242,7 +246,7 @@ const HeroDropSection: React.FC<HeroDropSectionProps> = ({
         </div>
       </div>
 
-      {/* Right 50%: Clean, inviting Dropzone */}
+      {/* Right 50%: Frosted Dropzone Crystal */}
       <div
         onDragOver={(e) => {
           e.preventDefault();
@@ -257,10 +261,10 @@ const HeroDropSection: React.FC<HeroDropSectionProps> = ({
           setIsDragging(false);
           if (!disabled) handleFiles(e.dataTransfer.files);
         }}
-        className={`relative flex flex-col items-center justify-center rounded-lg border-2 border-dashed p-4 text-center transition-colors sm:p-7 ${
+        className={`relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed p-4 text-center transition-all sm:p-7 ${
           isDragging
-            ? 'border-[var(--accent-signal)] bg-[var(--accent-teal-tint)]'
-            : 'border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-teal)]'
+            ? 'glass-dropzone-active border-[var(--accent-teal)]'
+            : 'glass-dropzone border-[var(--border-strong)] hover:border-[var(--accent-teal)]'
         }`}
       >
         {/* Corner registration ticks */}
@@ -328,7 +332,7 @@ const HeroDropSection: React.FC<HeroDropSectionProps> = ({
           {SUPPORTED_GROUPS.map((label) => (
             <span
               key={label}
-              className="rounded border border-[var(--border-rule)] bg-[var(--bg-canvas)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]"
+              className="glass-subcard rounded-md px-2 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]"
             >
               {label}
             </span>

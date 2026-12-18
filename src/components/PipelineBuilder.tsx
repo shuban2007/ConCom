@@ -123,7 +123,7 @@ const PipelineBuilder: React.FC<PipelineBuilderProps> = ({
   return (
     <section aria-label="Choose what to do with your files" className="space-y-3">
       {/* Compact Batch Health & Device Readiness Summary */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border-rule)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs shadow-[var(--shadow-sheet)]">
+      <div className="glass-panel flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--ink-primary)]">
             <ShieldCheck className="h-4 w-4 text-[var(--state-emerald)]" />
@@ -185,7 +185,7 @@ const PipelineBuilder: React.FC<PipelineBuilderProps> = ({
       {/* 3 Clear Mix-and-Match Action Cards */}
       <div className="grid gap-3 md:grid-cols-3">
         {/* 1. Convert Format */}
-        <div className="flex flex-col justify-between rounded-lg border border-[var(--border-rule)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sheet)]">
+        <div className="glass-panel flex flex-col justify-between rounded-2xl p-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
@@ -296,7 +296,7 @@ const PipelineBuilder: React.FC<PipelineBuilderProps> = ({
         </div>
 
         {/* 2. Compress Files */}
-        <div className="flex flex-col justify-between rounded-lg border border-[var(--border-rule)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sheet)]">
+        <div className="glass-panel flex flex-col justify-between rounded-2xl p-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
@@ -359,7 +359,7 @@ const PipelineBuilder: React.FC<PipelineBuilderProps> = ({
         </div>
 
         {/* 3. Zip & Archive */}
-        <div className="flex flex-col justify-between rounded-lg border border-[var(--border-rule)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sheet)]">
+        <div className="glass-panel flex flex-col justify-between rounded-2xl p-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
@@ -458,7 +458,7 @@ const PipelineBuilder: React.FC<PipelineBuilderProps> = ({
 
       {/* Collapsible Fine-Tuning Panel (hidden by default to keep UI clean) */}
       {showFineTune && (
-        <div className="grid gap-4 rounded-lg border border-[var(--border-rule)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sheet)] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="glass-panel grid gap-4 rounded-2xl p-4 sm:grid-cols-2 lg:grid-cols-4">
           {hasImageOrPdf && (
             <label className="space-y-1 text-xs">
               <div className="flex justify-between font-medium text-[var(--ink-primary)]">

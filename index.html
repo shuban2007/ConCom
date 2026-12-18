@@ -3,15 +3,157 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#181A1F" />
+    <meta name="theme-color" content="#0F172A" />
+    <meta name="robots" content="index, follow" />
+
+    <title>ConCom — Convert, Compress &amp; Zip Files Locally on Device</title>
+    <meta
+      name="description"
+      content="Convert photos, videos, audio, PDF, Office & archive formats locally. Compress files, pack ZIP/7z/TAR.GZ bundles & verify integrity with zero uploads."
+    />
+    <link rel="canonical" href="https://concom.antideploy.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ConCom" />
+    <meta property="og:url" content="https://concom.antideploy.app/" />
+    <meta property="og:title" content="ConCom — Convert, Compress &amp; Zip Files Locally on Device" />
+    <meta
+      property="og:description"
+      content="Convert photos, videos, audio, PDF, Office & archive formats locally. Compress files, pack ZIP/7z/TAR.GZ bundles & verify integrity with zero uploads."
+    />
+    <meta property="og:image" content="https://concom.antideploy.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="ConCom local file conversion, compression, and archive workbench preview"
+    />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ConCom — Convert, Compress &amp; Zip Files Locally on Device" />
+    <meta
+      name="twitter:description"
+      content="Convert 45+ photo, video, audio, PDF, Office & archive formats directly in your browser using WebAssembly—no server uploads."
+    />
+    <meta name="twitter:image" content="https://concom.antideploy.app/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="ConCom local file conversion, compression, and archive workbench preview"
+    />
+
+    <!-- Icons & Critical Font / Hero Preloads -->
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>ConCom — Convert, Compress &amp; Archive Locally</title>
-    <meta
-      name="description"
-      content="Convert formats, compress files (None, Light, Balanced, Maximum), pack ZIP / 7-Zip / TAR.GZ archives, and verify file integrity locally on your device."
+    <link
+      rel="preload"
+      href="/fonts/public-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
+    <link rel="preload" href="/logo.png" as="image" type="image/png" />
+
+    <!-- Structured Data (Schema.org JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://concom.antideploy.app/#organization",
+            "name": "ConCom",
+            "url": "https://concom.antideploy.app/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://concom.antideploy.app/logo.png",
+              "width": 256,
+              "height": 256
+            },
+            "sameAs": [
+              "https://github.com/shuban2007/ConCom"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://concom.antideploy.app/#website",
+            "name": "ConCom",
+            "url": "https://concom.antideploy.app/",
+            "publisher": {
+              "@id": "https://concom.antideploy.app/#organization"
+            },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://concom.antideploy.app/#app",
+            "name": "ConCom Local File Workbench",
+            "url": "https://concom.antideploy.app/",
+            "description": "Private, local-device file conversion, compression, file integrity check, and ZIP/7-Zip/TAR.GZ archiving running directly in your browser with WebAssembly.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Windows, macOS, Linux, Android, iOS",
+            "browserRequirements": "Requires modern web browser with WebAssembly and HTML5",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Convert 45+ formats across photos, video, audio, PDF, Office, spreadsheets, structured data, and archives",
+              "Four compression presets: None, Light, Balanced, and Maximum with metadata stripping options",
+              "Local ZIP, 7-Zip (.7z), and TAR.GZ packing plus local RAR/7z/ZIP extraction",
+              "Magic-byte header inspection and corruption detection before processing",
+              "Automatic hardware profiling and phone memory protection without manual switches"
+            ],
+            "publisher": {
+              "@id": "https://concom.antideploy.app/#organization"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://concom.antideploy.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does ConCom process my files without uploading them?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ConCom runs WebAssembly and local JavaScript codecs (including jSquash, FFmpeg.wasm, PDF.js, pdf-lib, and 7z-wasm) directly inside your browser memory so files never leave your phone or computer."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which file formats and archive types are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ConCom supports 45 formats covering JPG, PNG, WebP, AVIF, HEIC, SVG, MP4, WebM, MOV, MP3, WAV, FLAC, PDF, DOCX, XLSX, CSV, PPTX, JSON, YAML, XML, TOML, plus creating Normal ZIP, 7-Zip (.7z), and TAR.GZ archives and inspecting/extracting RAR files locally."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does corruption detection and phone memory protection work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every uploaded file has its real magic bytes and container structure inspected on your device to catch empty files, truncated streams, encrypted PDFs, or wrong extensions, while batch concurrency adapts automatically to your device cores and RAM."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can ConCom convert, compress, and zip in a single run?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Once you drop files, you can combine format conversion, compression level (None, Light, Balanced, or Maximum), and archive packing into one combined bundle or separate zipped files."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <script>
       (function () {
         try {
@@ -23,7 +165,18 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <noscript>
+        <main style="max-width:720px;margin:2rem auto;padding:1.5rem;font-family:system-ui,sans-serif;">
+          <h1>ConCom — Convert, Compress &amp; Zip Files Locally on Device</h1>
+          <p>
+            ConCom runs file format conversion, multi-level compression (None, Light, Balanced, Maximum),
+            local corruption checking, and ZIP / 7-Zip / TAR.GZ bundling directly inside your browser using
+            WebAssembly. Please enable JavaScript to launch the interactive workbench.
+          </p>
+        </main>
+      </noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -53,7 +53,7 @@ const SessionAnalytics: React.FC<SessionAnalyticsProps> = ({
   return (
     <section
       aria-label="Output summary"
-      className="rounded-lg border border-[var(--border-rule)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sheet)]"
+      className="glass-panel rounded-2xl p-4 sm:p-5"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-5 text-xs">

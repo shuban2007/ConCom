@@ -113,10 +113,10 @@ const BatchQueue: React.FC<BatchQueueProps> = ({
         return (
           <article
             key={job.id}
-            className={`rounded-lg border p-3.5 shadow-[var(--shadow-sheet)] transition-colors ${
+            className={`glass-panel rounded-2xl p-3.5 transition-all ${
               isCorrupted
-                ? 'border-[var(--state-crimson)]/50 bg-[var(--bg-surface)]'
-                : 'border-[var(--border-rule)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
+                ? 'border-[var(--state-crimson)]/60'
+                : 'hover:border-[var(--border-strong)]'
             }`}
           >
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">

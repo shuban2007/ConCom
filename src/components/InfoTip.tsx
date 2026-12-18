@@ -97,7 +97,7 @@ const InfoTip: React.FC<InfoTipProps> = ({ title, children, ariaLabel }) => {
               width: coords.width,
               zIndex: 90,
             }}
-            className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3.5 text-xs text-[var(--ink-primary)] shadow-xl"
+            className="glass-popover rounded-xl p-3.5 text-xs text-[var(--ink-primary)]"
           >
             <div className="mb-1.5 flex items-center justify-between gap-2">
               <span className="font-bold text-[var(--ink-primary)]">{title}</span>
